@@ -44,6 +44,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.hard_benign import load_hard_benign  # noqa: E402
+
 try:
     from dotenv import load_dotenv
 
@@ -368,7 +370,7 @@ def main() -> int:
         if not path.is_file():
             print(f"SKIP missing file: {path}")
             continue
-        df = pd.read_csv(path)
+        df = load_hard_benign(path) if name == "hard_benign" else pd.read_csv(path)
         if "text" not in df.columns or "label" not in df.columns:
             print(f"SKIP bad columns {path}: {df.columns.tolist()}")
             continue

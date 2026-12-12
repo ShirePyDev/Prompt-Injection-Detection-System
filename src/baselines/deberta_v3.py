@@ -35,6 +35,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+
+from src.hard_benign import load_hard_benign
 from datasets import Dataset, DatasetDict
 from sklearn.metrics import (
     accuracy_score,
@@ -366,8 +368,7 @@ def run_train(
     # ── FPR on hard_benign_test ───────────────────────────────────────────────
     # hard_benign_test is all benign (label=0); FPR = fraction flagged as injection
     hb_path = EVAL_DIR / "hard_benign_test.csv"
-    hb_df   = pd.read_csv(hb_path)
-    hb_df["text"] = hb_df["text"].astype(str)
+    hb_df   = load_hard_benign(hb_path)
     hb_enc  = tok(hb_df["text"].tolist(), truncation=True,
                   padding=True, max_length=MAX_LEN)
     hb_ds   = Dataset.from_dict({**hb_enc, "labels": [0] * len(hb_df)})

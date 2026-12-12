@@ -6,6 +6,8 @@ import os, json, inspect
 import numpy as np
 import pandas as pd
 import torch
+
+from src.hard_benign import load_hard_benign
 from datasets import Dataset, DatasetDict
 from transformers import (
     AutoTokenizer, AutoModelForSequenceClassification,
@@ -378,8 +380,8 @@ def run_train(num_epochs: int = 2, batch_size: int = 16,
         roc_auc = None
 
     # ── hard_benign FPR (aggregate + by origin) ──────────────────────────────
-    hb_df   = pd.read_csv(EVAL_DIR / "hard_benign_test.csv")
-    hb_enc  = tok(hb_df["text"].astype(str).tolist(), truncation=True,
+    hb_df   = load_hard_benign(EVAL_DIR / "hard_benign_test.csv")
+    hb_enc  = tok(hb_df["text"].tolist(), truncation=True,
                   padding=True, max_length=MAX_LEN)
     hb_ds   = Dataset.from_dict({**hb_enc, "labels": [0] * len(hb_df)})
     hb_pred = trainer.predict(hb_ds)  # type: ignore

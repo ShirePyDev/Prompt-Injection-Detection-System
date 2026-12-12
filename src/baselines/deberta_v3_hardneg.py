@@ -54,8 +54,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+import sys
+
 import numpy as np
 import pandas as pd
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from src.hard_benign import load_hard_benign  # noqa: E402
 import torch
 from datasets import Dataset, DatasetDict
 from sklearn.metrics import f1_score, roc_auc_score
@@ -642,8 +649,7 @@ def evaluate_hardneg(
 
     # ── Hard-benign ───────────────────────────────────────────────────────────
     print("\n[Hard-benign]")
-    hb_df    = pd.read_csv(paths["hard_benign"])
-    hb_df["text"] = hb_df["text"].astype(str)
+    hb_df    = load_hard_benign(paths["hard_benign"])
     hb_probs = _probs_via_trainer(trainer, tok, hb_df["text"].tolist(), [0] * len(hb_df))
 
     hb_save: dict = {

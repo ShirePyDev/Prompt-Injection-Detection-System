@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path("/home/M2026206/khalid/Prompt-Injection-Detector-System")
+REPO = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO / "outputs" / "resub_analysis"
 HB_FILE = REPO / "data" / "pids_bench_v3" / "eval_subsets" / "hard_benign_test.csv"
 SEEDS = ["13", "42", "123", "2024", "7777"]

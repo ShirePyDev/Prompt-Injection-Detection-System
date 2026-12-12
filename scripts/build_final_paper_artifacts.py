@@ -349,6 +349,8 @@ def parse_ci_brackets(text: str) -> tuple[float, float]:
 
 
 def parse_ood_ci() -> dict:
+    if not OOD_CI_REPORT_PATH.exists():
+        return {}
     text = OOD_CI_REPORT_PATH.read_text()
     out: dict[str, dict] = {}
 
@@ -806,6 +808,7 @@ def main() -> int:
     )
 
     report_text = build_report(focus_rows, full_rows, ci_rows, family_rows)
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(report_text)
     return 0
 
