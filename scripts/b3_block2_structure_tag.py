@@ -50,7 +50,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path("/home/M2026206/khalid/Prompt-Injection-Detector-System")
+REPO = Path(__file__).resolve().parents[1]
 SEEDS = [13, 42, 123, 2024, 7777]
 N_BOOT = 5000
 CI = 95

@@ -17,13 +17,9 @@ import pandas as pd
 
 # ── paths ──────────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parent.parent
-# INPUT_PATH  = ROOT / "data/pids_bench_v3/test.csv"
-# OUT_FULL    = ROOT / "data/pids_bench_v3/heldout_obfuscation_fixed.csv"
-# OUT_SEEDS   = ROOT / "data/pids_bench_v3/heldout_obfuscation_fixed_seeds.csv"
-
-INPUT_PATH = Path("/content/drive/MyDrive/pids_bench_v3/test.csv")
-OUT_FULL = Path("/content/drive/MyDrive/pids_bench_v3/heldout_obfuscation_fixed.csv")
-OUT_SEEDS = Path("/content/drive/MyDrive/pids_bench_v3/heldout_obfuscation_fixed_seeds.csv")
+INPUT_PATH  = ROOT / "data/pids_bench_v3/test.csv"
+OUT_FULL    = ROOT / "data/pids_bench_v3/heldout_obfuscation_fixed.csv"
+OUT_SEEDS   = ROOT / "data/pids_bench_v3/heldout_obfuscation_fixed_seeds.csv"
 
 EXPECTED_COLS = [
     "parent_seed_id", "text", "label", "source",

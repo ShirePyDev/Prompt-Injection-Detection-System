@@ -53,7 +53,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
-REPO = Path("/home/M2026206/khalid/Prompt-Injection-Detector-System")
+REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data" / "pids_bench_v3"
 OUT_DIR = REPO / "outputs" / "resub_analysis"
 SEED = 42

@@ -50,7 +50,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.pipeline import Pipeline
 
-REPO = Path("/home/M2026206/khalid/Prompt-Injection-Detector-System")
+REPO = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO / "outputs" / "resub_analysis"
 HB_FILE = REPO / "data" / "pids_bench_v3" / "eval_subsets" / "hard_benign_test.csv"
 TAG_FILE = OUT_DIR / "structure_tagged_rows.csv"
