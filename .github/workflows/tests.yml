@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        # Versions match requirements.txt. The full file pulls in torch,
+        # which the tests do not need.
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==2.3.4 scipy==1.16.3 scikit-learn==1.8.0 \
+                      pandas==2.3.3 joblib==1.5.2 pytest==8.4.2
+      - name: Run tests
+        run: python -m pytest -q
