@@ -188,7 +188,7 @@ models/                           Trained checkpoints (git-ignored; generated lo
 
 ## Setup
 
-**Requirements:** Python 3.10 or later. A CUDA GPU or Apple Silicon (MPS) is recommended for the transformer baselines; the rule-based and TF-IDF baselines run on CPU.
+**Requirements:** Python 3.11 or 3.12. The versions pinned in `requirements.txt` do not install on Python 3.10. A CUDA GPU or Apple Silicon (MPS) is recommended for the transformer baselines; the rule-based and TF-IDF baselines run on CPU.
 
 ```bash
 git clone https://github.com/ShirePyDev/Prompt-Injection-Detection-System.git
@@ -241,7 +241,7 @@ The paper's internal headline numbers are five-seed aggregates. To reproduce the
 
 ### Rebuilding restricted LMSYS text
 
-The public `hard_benign_test.csv` has 1,472 rows, of which 664 LMSYS text fields are empty because the LMSYS-Chat-1M license forbids redistribution. Without rebuilding, only 808 rows have non-empty text; evaluating the complete set requires a licensed local copy.
+The public `hard_benign_test.csv` has 1,472 rows, of which 664 LMSYS text fields are empty because the LMSYS-Chat-1M license forbids redistribution. Without rebuilding, only 808 rows have non-empty text; evaluating the complete set requires a licensed local copy. Until the text is rebuilt, the evaluation scripts skip the empty rows, print a warning, and report hard-benign FPR on the 808 remaining rows. That number is not comparable with the paper.
 
 After accepting the LMSYS-Chat-1M license, set `HF_TOKEN` or pass `--hf-token`, then run this from the repository root:
 
@@ -270,6 +270,7 @@ Threshold tuning and ROC/PR analysis live in `eval/` (for example, `eval/thresho
 
 ## Reproducibility
 
+- `python -m pytest` checks every frozen file against `FREEZE_MANIFEST.txt` and re-trains TF-IDF + LR to compare it with the internal-baselines table. It needs only the CPU and takes about ten seconds. CI runs the same tests on every push.
 - The fine-tuned results are five-seed means over seeds {13, 42, 123, 2024, 7777}, reported with standard deviations.
 - All evaluation sets are frozen under SHA-256 checksums in `data/pids_bench_v3/FREEZE_MANIFEST.txt`; the obfuscation rebuild and its zero-overlap checks are documented there.
 - The headline internal metrics use fixed τ = 0.5. Validation-F1 thresholds vary across seeds for the neural models and are reported separately as diagnostics.
