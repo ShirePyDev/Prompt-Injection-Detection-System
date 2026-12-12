@@ -37,3 +37,5 @@ checksums and the published numbers have not changed.
   statements the paper does not make (a homoglyph check with scikit-learn
   1.9.1) and commands that do not run the paper's detectors. Figure 2 of the
   paper is shown as the main result.
+- The obfuscated set is described as in the paper (leetspeak, homoglyph and
+  zero-width transforms), with the seven labels used in the released file.

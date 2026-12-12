@@ -40,12 +40,12 @@ All splits are frozen. Their SHA-256 checksums are in [`data/pids_bench_v3/FREEZ
 | `test` | 3,918 | 1,848 | 2,070 | In-distribution evaluation |
 | `hard_benign_test` | 1,472 | 1,472 | 0 | Over-defense (872 externally-sourced, 600 curated) |
 | `balanced_subtype_test` | 2,297 | 1,200 | 1,097 | Per-subtype diagnostics |
-| `obfuscated_attacks` | 405 | 0 | 405 | Detection under obfuscation |
+| `obfuscated_attacks` | 405 | 0 | 405 | Obfuscated attacks (leetspeak, homoglyph, zero-width) |
 | `domain_ood` | 2,000 | 1,000 | 1,000 | Domain shift (medical, legal, finance, code) |
 | `structural_ood` | 1,998 | 999 | 999 | Structural shift (JSON wrap, dilution, prefix mimicry) |
 | **Total** | **43,172** | | | 40,479 unique prompts |
 
-The obfuscated and balanced-subtype sets are built from held-out test prompts. The hard-benign, domain-shift and structural-shift sets are sourced independently and share no text with the other partitions. Every paraphrase and obfuscated variant of a seed is kept in the same partition, so near-copies of a training example cannot appear in evaluation. Section V of the paper describes the construction in full.
+The obfuscated and balanced-subtype sets are built from held-out test prompts. The obfuscation transforms are of kinds already present in training, so the obfuscated set measures sensitivity to known perturbations, not to new evasion. The paper describes them as leetspeak, homoglyph and zero-width transforms; the `obfuscation` column of the released file has seven labels (`unicode_confusables`, `spacing_jitter`, `markdown_split`, `homoglyph`, `zero_width`, `base64_wrap`, `rot13_wrap`). The hard-benign, domain-shift and structural-shift sets are sourced independently and share no text with the other partitions. Every paraphrase and obfuscated variant of a seed is kept in the same partition, so near-copies of a training example cannot appear in evaluation. Section V of the paper describes the construction in full.
 
 ### Withheld LMSYS rows
 
