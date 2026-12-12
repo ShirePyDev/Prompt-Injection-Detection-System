@@ -21,6 +21,11 @@ checksums and the published numbers have not changed.
 - Scripts that used a fixed cluster path or a Google Drive path now resolve
   paths from the repository root.
 
+### Removed
+- `reports/`: working notes from before the paper, with numbers that differ
+  from the published tables and a GPT-4o-mini evaluation that is not in the
+  paper. They remain in the history and in the `v1.0-pids-bench` tag.
+
 ### Documentation
 - The README named Python 3.10, on which `requirements.txt` does not install.
   It now names 3.11 and 3.12.

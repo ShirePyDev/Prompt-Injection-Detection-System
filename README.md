@@ -178,7 +178,6 @@ data_builder/
 
 eval/                             Threshold analysis, ROC/PR plots, breakdowns
 scripts/                          Result aggregation, multi-seed runs, external eval
-reports/                          Per-axis result write-ups
 
 outputs/                          Experiment results (git-ignored; generated locally)
 models/                           Trained checkpoints (git-ignored; generated locally)
