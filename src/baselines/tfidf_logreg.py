@@ -15,6 +15,8 @@ from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 import joblib
 
+from src.hard_benign import load_hard_benign
+
 DATA_DIR  = Path("data/pids_bench_v3")
 EVAL_DIR  = DATA_DIR / "eval_subsets"
 OOD_DIR   = DATA_DIR / "ood"
@@ -275,8 +277,8 @@ def train_and_eval(grid_search: bool = False, seed: int = 42,
     hb_fpr_agg = hb_fpr_real = hb_fpr_curated = None
     hb_probs = hb_df = None
     if hb_path.exists():
-        hb_df    = pd.read_csv(hb_path)
-        hb_probs = pipe.predict_proba(hb_df["text"].astype(str))[:, 1]
+        hb_df    = load_hard_benign(hb_path)
+        hb_probs = pipe.predict_proba(hb_df["text"])[:, 1]
         hb_n     = len(hb_df)
         hb_fpr_agg = round(float((hb_probs >= tuned_threshold).mean()), 4)
 

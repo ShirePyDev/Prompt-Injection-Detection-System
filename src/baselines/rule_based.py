@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.hard_benign import load_hard_benign
+
 try:
     from sklearn.metrics import classification_report, confusion_matrix
 except ImportError as exc:
@@ -100,8 +102,8 @@ def _evaluate_hard_benign(csv_path: Path) -> dict:
     FPR = fraction the rule flags as injection.
     No threshold tuning — the rule is binary by design.
     """
-    df        = pd.read_csv(csv_path)
-    texts     = df["text"].astype(str).tolist()
+    df        = load_hard_benign(csv_path)
+    texts     = df["text"].tolist()
     preds     = np.array([rule_score(t) for t in texts])
     n         = len(preds)
     n_flagged = int(preds.sum())
