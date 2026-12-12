@@ -28,4 +28,12 @@ checksums and the published numbers have not changed.
 
 ### Documentation
 - The README named Python 3.10, on which `requirements.txt` does not install.
-  It now names 3.11 and 3.12.
+  It now names 3.11 and 3.12 for `requirements.txt`, and lists the paper's own
+  environment (Python 3.10, Section IV-B) separately.
+- README rewritten around the paper. Every number is now copied from the
+  paper's tables. Three values in the external-detector table did not match
+  Table 7 and were corrected: ProtectAI IID F1 0.936 → 0.9036 and domain-shift
+  F1 0.903 → 0.9103, PromptGuard 2 obfuscated recall 0.325 → 0.3235. Removed
+  statements the paper does not make (a homoglyph check with scikit-learn
+  1.9.1) and commands that do not run the paper's detectors. Figure 2 of the
+  paper is shown as the main result.
