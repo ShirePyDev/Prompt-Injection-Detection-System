@@ -1,0 +1,26 @@
+# Changelog
+
+Changes after the tagged release `v1.0-pids-bench`. The frozen data, its
+checksums and the published numbers have not changed.
+
+## Unreleased
+
+### Added
+- Tests (`python -m pytest`): checksums, row counts and label counts of every
+  frozen file against `FREEZE_MANIFEST.txt`; the 664 withheld LMSYS rows; and a
+  re-training of TF-IDF + LR that must give the README values at τ = 0.5
+  (IID F1 0.9656, ROC-AUC 0.9941, IID benign FPR 0.0514, real-source F1 0.9467,
+  curated hard-benign FPR 0.3317).
+- GitHub Actions workflow that runs the tests on Python 3.11.
+
+### Fixed
+- Rows of `hard_benign_test.csv` without text were scored as the string "nan".
+  The baselines and `scripts/run_external_multiaxis.py` now skip them and warn.
+  With the restricted text rebuilt, nothing is skipped and results are the same
+  as before.
+- Scripts that used a fixed cluster path or a Google Drive path now resolve
+  paths from the repository root.
+
+### Documentation
+- The README named Python 3.10, on which `requirements.txt` does not install.
+  It now names 3.11 and 3.12.
